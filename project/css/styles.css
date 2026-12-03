@@ -27,12 +27,14 @@ a:hover {
   padding: 5px;
 }
 
-.boton-contacto{
+.boton{
     padding: 5px;
-    background-color: antiquewhite;
+    background-color: white;
     border-radius: 15px;
     text-decoration: none;
     color: black;
+    cursor: pointer;
+    margin: 5px 0 5px;
 }
 
 .hero {
@@ -79,24 +81,117 @@ footer{
     text-align: center;
 }
 
+/******************/
 /* contacto.html */
 label{
     color: white;
 }
 
+.titulo-contacto{
+    text-align: right;
+    padding: 0 80px;
+}
+
 .formulario{
     background-color: black;
-    margin:0px 50px 50px 50px;
+    margin:0px 80px 50px 80px;
     padding: 50px 0px 50px 0;
     text-align: center;
     border-radius: 20px;
 }
 
-button{
-    font-family: inherit;
-    background-color: white;
-    color: black;
+.item-form{
+    padding-bottom: 20px;
+}
+
+/******************/
+/* acercaDe.html */
+.presentacion{
+    display: flex;
+    margin-top: 50px;
+    justify-content: center;
+}
+
+.presentacion-texto{
+    border: solid;
+    border-color: rgb(241, 54, 54);
     border-radius: 15px;
-    padding: 5px;
-    margin: 10px;
+    text-align: center;
+    margin: 0 50px 0 50px;
+    display: flex;
+    flex-direction: column;
+    padding: 50px;
+}
+
+.presentacion-imagen{
+    margin: 0 50px 0 50px;
+}
+
+/*
+tienda
+*/
+#contenedor-productos{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+}
+
+.card-producto{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 20px;
+    border-color: var(--color-principal);
+    border-style: solid;
+    margin: 20px;
+    width: 330px;
+    min-height: 330px;
+}
+
+.card-img{
+    width: 150px;
+    height: 150px;
+    margin-bottom: 15px;
+    object-fit: contain;
+}
+
+#btn-eliminar {
+    color: var(--color-principal);
+    background-color: white;
+    cursor: pointer;
+}
+
+.carrito{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(245, 236, 235);
+    padding: 15px;
+    margin: 15px 20px 15px 0;
+    width: 280px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.cart-list {
+    max-height: 300px;
+    overflow-y: auto;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.productos{
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
 }
