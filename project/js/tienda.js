@@ -7,42 +7,49 @@ const fechaDeHoy = (new Date()).toLocaleString("sv-SE").replace("T", " ");
 let productos =
 [
     {
+        precio: 25000,
         nombre: "The Art of Loving - Olivia Dean",
         fecha: "2025-09-26",
         imagen: "https://coverartarchive.org/release/ab8ee887-3cc1-47c3-ae24-61dd881d2827/front-500",
         id: 1
     },
     {
+        precio: 21000,
         nombre: "Díscolo - El Kuelgue",
         fecha: "2026",
         imagen: "https://i.scdn.co/image/ab67616d0000b273bb8f790b7f27729caa7da3bb",
         id: 2
     },
     {
+        precio: 25000,
         nombre: "Términos & Condiciones - Usted Señalemelo",
         fecha: "2026-02-19",
         imagen: "https://www.prensariomusica.com/multimedios/imgs/69293_750.jpg",
         id: 3
     },
     {
+        precio: 25000,
         nombre: "Charm - Clairo",
         fecha: "2026-02-19",
         imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn7DZjDTCo5ziUt-2HsmSiWZ6yoraHSkIBCtIU_41c4wTtHBM0bMmhasL3&s=10",
         id: 4
     },
     {
-        nombre: "Charm - Clairo",
+        precio: 24000,
+        nombre: "Kiss All the Time. Disco, Occasionally",
         fecha: "2026-02-19",
         imagen: "https://images.genius.com/305d8d00f583f57d32b1bc0c58348382.1000x1000x1.png",
         id: 5
     },
     {
+        precio: 26000,
         nombre: "The crux - Djo",
         fecha: "2026-02-19",
         imagen: "https://i.scdn.co/image/ab67616d0000b273473ce335c7b34527271d668c",
         id: 6
     },
     {
+        precio: 15000,
         nombre: "tamagochi - tiger mood",
         fecha: "2026-02-19",
         imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9hiXjSHv7KYuTgaq6p59UKufcc2lbOSx8HiZ4459fAA&s=10",
@@ -63,7 +70,8 @@ function renderizarProductos(array) {
                     <div class="card-producto">
                         <img class="card-img" src="${producto.imagen}" alt="${producto.nombre}">
                             <h4 title="${producto.nombre}">${formatearNombre(producto.nombre)}</h4>
-                            <p>$ ${producto.fecha}</p>
+                            <p>${producto.fecha}</p>
+                            <p>$${producto.precio}</p>
                             <p>Id: ${producto.id}</p>
                             <button type="button" class="boton" data-id="${producto.id}">
                                 <i class="fa-solid fa-cart-plus"></i>Agregar al carrito
@@ -155,46 +163,7 @@ function vaciarCarrito(e) {
 
 botonCreacion.addEventListener("click", async (event) => {
     event.preventDefault();
-    let productIds = carrito.productos.map(producto => producto.id);
-    let totalPrecio = carrito.total;
-
-    const request = {
-        date: fechaDeHoy,
-        totalPrice: totalPrecio,
-        userName: usuario,
-        idProducts: productIds
-    };
-
-    try {
-        const response = await fetch(`${urlBase}/api/sales`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(request)
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            if (data.listaErrores) {
-                return mostrarListaErrores(data.listaErrores)
-            }
-            console.error(data.message);
-            return mostrarError(data.message);
-        }
-
-        let message = `${data.message} con Id ${data.productId}`;
-        console.log(message);
-
-        localStorage.removeItem("usuario");
-        localStorage.removeItem("carrito");
-        window.location.href = "index.html";
-
-    } catch (error) {
-        console.error("Error al realizar la compra de productos: ", error);
-        return mostrarError("Error de conexión con el servidor");
-    }
+    
 });
 
 function armarError(mensaje) {
